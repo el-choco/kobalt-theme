@@ -1,5 +1,5 @@
 import app from 'flarum/forum/app';
-import { extend } from 'flarum/common/extend';
+import { extend, override } from 'flarum/common/extend';
 import Link from 'flarum/common/components/Link';
 import LinkButton from 'flarum/common/components/LinkButton';
 import IndexPage from 'flarum/forum/components/IndexPage';
@@ -51,20 +51,26 @@ export function bestAnswerLink(discussion) {
 
 export function installFeedExtras(config) {
   extend(core + 'IndexSidebar', 'navItems', (items) => {
-    if (!enabled(config().following_feed) || !app.session.user || !extension('fof-follow-tags')) return;
     const params = app.search.state.stickyParams();
-    const filter = { ...params.filter };
-    if (isFollowing() && items.has('allDiscussions')) {
-      delete filter[followingKey];
+    if (items.has('allDiscussions')) {
       const all = items.get('allDiscussions');
-      all.attrs.href = app.route('index', { ...params, filter });
-      all.attrs.active = false;
+      all.attrs.href = app.route('index', { sort: params.sort });
+      all.attrs.active = app.current.matches(IndexPage, { routeName: 'index' })
+        && !params.q && !Object.keys(params.filter || {}).length;
     }
+    if (!enabled(config().following_feed) || !app.session.user || !extension('fof-follow-tags')) return;
     items.add('kobaltFollowing', LinkButton.component({
       href: app.route('index', { filter: { [followingKey]: 'true' } }),
       icon: 'fas fa-layer-group',
       active: isFollowing() && app.current.matches(IndexPage, { routeName: 'index' }),
     }, tr('following')), 95);
+  });
+
+  override('flarum/forum/states/DiscussionListState', 'refreshParams', function (original, params, ...args) {
+    if (enabled(config().support_filters) && extension('fof-best-answer') && this.params?.tags !== params.tags) {
+      delete this.bestAnswer;
+    }
+    return original(params, ...args);
   });
 
   extend(core + 'IndexPage', 'contentItems', (items) => {

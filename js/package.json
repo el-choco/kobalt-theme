@@ -1,7 +1,7 @@
 {
   "name": "@el-choco/kobalt",
   "private": true,
-  "scripts": { "build": "webpack --mode production" },
+  "scripts": { "build": "webpack --mode production", "test": "node --test ../tests/*.test.cjs" },
   "devDependencies": {
     "flarum-webpack-config": "3.1.0",
     "webpack": "^5.104.1",
