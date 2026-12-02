@@ -272,22 +272,24 @@ body {
 
   .DiscussionListItem-info {
     max-width: none;
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
     font-size: 12px;
     line-height: 1.65;
     color: var(--kobalt-muted);
 
-    .item-excerpt {
-      display: block;
+    .item-excerpt,
+    .item-excerptM {
       margin-inline-end: 0;
       color: var(--kobalt-ink);
       font-size: 14px;
       line-height: 1.55;
-      max-block-size: 4.65em;
-      overflow: hidden;
-
-      &:focus-within {
-        max-block-size: none;
-      }
+      max-block-size: none;
+      max-height: none;
+      overflow: visible;
+      white-space: normal;
+      text-overflow: clip;
 
       h1, h2, h3, h4, p {
         margin: 0 0 3px;
@@ -297,8 +299,24 @@ body {
 
     .item-tags {
       position: static;
-      display: inline;
+      display: inline-flex;
+      max-width: 100%;
+      padding-block: 2px;
+      vertical-align: middle;
       margin-inline-start: 0;
+
+      .TagsLabel {
+        display: inline-flex;
+        flex-wrap: wrap;
+        max-width: 100%;
+        white-space: normal;
+      }
+
+      .TagLabel {
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
     }
   }
 

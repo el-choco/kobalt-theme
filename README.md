@@ -6,7 +6,7 @@
 
 Im **Kobalt Studio** gestaltest du Navigation, Banner, Empfehlungen, Projektkarten und Layout direkt im Adminbereich. Persönliche Schnellzugriffe, ein Einstiegspfad und ein Lesemodus ergänzen das Forum für seine Besucher.
 
-**Paket:** `el-choco/kobalt` · **Stand:** `0.1.0-beta.1` · **Lizenz:** MIT
+**Paket:** `el-choco/kobalt` · **Stand:** `0.1.0-beta.2` · **Lizenz:** MIT
 
 > Kobalt befindet sich in der Beta-Phase. Prüfe vor der Installation mit Composer, ob die gewünschte Version auf Packagist gelistet ist. Für eine lokale Paketquelle verwende die [Installation aus dem ZIP](#installation-aus-dem-zip).
 
@@ -91,7 +91,7 @@ Die Befehle im Hauptverzeichnis deines Forums als dessen Installationsbenutzer a
 
 ```bash
 cd /var/www/flarum
-runuser -u www-data -- composer require el-choco/kobalt:"0.1.0-beta.1" --update-no-dev --minimal-changes --no-scripts --no-interaction
+runuser -u www-data -- composer require el-choco/kobalt:"0.1.0-beta.2" --update-no-dev --minimal-changes --no-scripts --no-interaction
 ```
 
 Nach erfolgreicher Installation:
@@ -119,7 +119,7 @@ cd /mnt/wdblue/flarum2
 docker compose exec -T --user flarum \
   --env COMPOSER_HOME=/data/extensions/composer-home \
   --workdir /opt/flarum flarum \
-  composer require el-choco/kobalt:"0.1.0-beta.1" \
+  composer require el-choco/kobalt:"0.1.0-beta.2" \
   --update-no-dev --minimal-changes --no-scripts --no-interaction && \
 docker compose exec -T --user flarum flarum extension sync
 ```
@@ -142,19 +142,19 @@ Die CrazyMax-Befehle `extension sync` und `s6-svc` gelten für dieses Image. Bei
 
 ## Installation aus dem ZIP
 
-Die Datei `kobalt-0.1.0-beta.1.zip` enthält den fertigen Browser-Build. Node.js wird auf dem Forumserver nicht benötigt.
+Die Datei `kobalt-0.1.0-beta.2.zip` enthält den fertigen Browser-Build. Node.js wird auf dem Forumserver nicht benötigt.
 
 ### CrazyMax / Docker Compose
 
-Die ZIP zunächst nach `/tmp/kobalt-0.1.0-beta.1.zip` auf den Docker-Host übertragen. Das Beispiel setzt den bestehenden Mount `/mnt/wdblue/flarum2/data:/data` voraus.
+Die ZIP zunächst nach `/tmp/kobalt-0.1.0-beta.2.zip` auf den Docker-Host übertragen. Das Beispiel setzt den bestehenden Mount `/mnt/wdblue/flarum2/data:/data` voraus.
 
 ```bash
 install -d -m 755 /mnt/wdblue/flarum2/data/theme-sources
-unzip /tmp/kobalt-0.1.0-beta.1.zip -d /mnt/wdblue/flarum2/data/theme-sources
+unzip /tmp/kobalt-0.1.0-beta.2.zip -d /mnt/wdblue/flarum2/data/theme-sources
 cd /mnt/wdblue/flarum2
 
 docker compose exec -T --user flarum flarum \
-  test -r /data/theme-sources/kobalt-0.1.0-beta.1/composer.json
+  test -r /data/theme-sources/kobalt-0.1.0-beta.2/composer.json
 ```
 
 Nur wenn die Datei im Container lesbar ist, die lokale Composer-Quelle eintragen und installieren:
@@ -164,11 +164,11 @@ docker compose exec -T --user flarum \
   --env COMPOSER_HOME=/data/extensions/composer-home \
   --workdir /opt/flarum flarum \
   composer config --global repositories.kobalt \
-  '{"type":"path","url":"/data/theme-sources/kobalt-0.1.0-beta.1","options":{"symlink":false,"versions":{"el-choco/kobalt":"0.1.0-beta.1"}}}' && \
+  '{"type":"path","url":"/data/theme-sources/kobalt-0.1.0-beta.2","options":{"symlink":false,"versions":{"el-choco/kobalt":"0.1.0-beta.2"}}}' && \
 docker compose exec -T --user flarum \
   --env COMPOSER_HOME=/data/extensions/composer-home \
   --workdir /opt/flarum flarum \
-  composer require el-choco/kobalt:"0.1.0-beta.1" \
+  composer require el-choco/kobalt:"0.1.0-beta.2" \
   --update-no-dev --minimal-changes --no-scripts --no-interaction && \
 docker compose exec -T --user flarum flarum extension sync
 ```
@@ -181,12 +181,12 @@ Die ZIP außerhalb des öffentlichen Web-Verzeichnisses entpacken. Beispiel für
 
 ```bash
 install -d -m 755 /var/www/flarum-theme-sources
-unzip /tmp/kobalt-0.1.0-beta.1.zip -d /var/www/flarum-theme-sources
+unzip /tmp/kobalt-0.1.0-beta.2.zip -d /var/www/flarum-theme-sources
 cd /var/www/flarum
 
 runuser -u www-data -- composer config repositories.kobalt \
-  '{"type":"path","url":"/var/www/flarum-theme-sources/kobalt-0.1.0-beta.1","options":{"symlink":false,"versions":{"el-choco/kobalt":"0.1.0-beta.1"}}}' && \
-runuser -u www-data -- composer require el-choco/kobalt:"0.1.0-beta.1" \
+  '{"type":"path","url":"/var/www/flarum-theme-sources/kobalt-0.1.0-beta.2","options":{"symlink":false,"versions":{"el-choco/kobalt":"0.1.0-beta.2"}}}' && \
+runuser -u www-data -- composer require el-choco/kobalt:"0.1.0-beta.2" \
   --update-no-dev --minimal-changes --no-scripts --no-interaction
 ```
 
@@ -369,7 +369,7 @@ Die Studio-Einstellungen bleiben beim normalen Paketupdate erhalten. Neue Funkti
 
 ### Von einer älteren lokalen ZIP-Version
 
-Die neue ZIP in einen eigenen Versionsordner entpacken und die lokale Paketquelle auf diesen Ordner und die neue Versionsnummer umstellen. Danach Composer ausführen. Die ZIP-Anleitung zeigt das Vorgehen für Beta 1.
+Die neue ZIP in einen eigenen Versionsordner entpacken und die lokale Paketquelle auf diesen Ordner und die neue Versionsnummer umstellen. Danach Composer ausführen. Die ZIP-Anleitung zeigt das Vorgehen für Beta 2.
 
 Den alten Quellordner erst entfernen, wenn weder die Composer-Konfiguration noch ein installierter Symlink oder anderer Dienst darauf verweist.
 
@@ -480,3 +480,9 @@ Ab Beta 1 führt „Alle Diskussionen“ ohne aktive Suche oder Diskussionsfilte
 Stickiest 2.0.0 besitzt die Einstellung **Show tag stickies in All Discussions**. Ist sie ausgeschaltet, fehlen Kategorie-Pins absichtlich in der Gesamtübersicht. Aktiviere sie im Adminbereich von Stickiest, wenn diese Themen dort ebenfalls erscheinen sollen. Super-Stickies bleiben bei der von Stickiest unterstützten Standardsortierung oben; das allein bedeutet nicht, dass die Liste darunter eingefroren ist.
 
 Prüfe außerdem die Sichtbarkeit der Kategorie, ignorierte Kategorien und die Leserechte. Kobalt umgeht diese Regeln nicht. „Aktuellste“ sortiert nach der letzten Antwort; „Neueste“ nach dem Erstellungsdatum. Lade über den Aktualisieren-Knopf der Diskussionsliste neu und prüfe bei weiterhin fehlenden Themen die Antwort der Anfrage `/api/discussions` im Netzwerkbereich des Browsers. Enthält die Antwort das Thema nicht, liegt die Einschränkung vor der Darstellung durch das Theme.
+
+## FoF Synopsis
+
+Kobalt Beta 2 entfernt die zusätzliche Höhenbegrenzung der Auszüge und die verdeckenden Regeln aus der kompakten Flarum-Liste. Formatierte Auszüge und Tags können vollständig umbrechen. Die Zeichenanzahl und die Wahl zwischen erstem/letztem Beitrag verwaltet weiterhin FoF Synopsis. Kategorie-Einstellungen können die globale Zeichenanzahl überschreiben; auch die Anzeige auf Mobilgeräten richtet sich nach Synopsis. Nach Änderungen speichern und die Forumsseite vollständig neu laden. Ein Auslassungszeichen am eingestellten Zeichenlimit stammt weiterhin von Synopsis.
+
+Geprüft mit dem unveränderten Auszug-Renderer und den Styles von FoF Synopsis 2.0.1: Rich Content und Klartext mit 100/200 Zeichen, lange Auszüge, Tags sowie die Mobil-Einstellung.

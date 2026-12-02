@@ -710,34 +710,56 @@ body {
 }
 .IndexPage:not(.DepotPage) .DiscussionListItem-info {
   max-width: none;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
   font-size: 12px;
   line-height: 1.65;
   color: var(--kobalt-muted);
 }
-.IndexPage:not(.DepotPage) .DiscussionListItem-info .item-excerpt {
-  display: block;
+.IndexPage:not(.DepotPage) .DiscussionListItem-info .item-excerpt,
+.IndexPage:not(.DepotPage) .DiscussionListItem-info .item-excerptM {
   margin-inline-end: 0;
   color: var(--kobalt-ink);
   font-size: 14px;
   line-height: 1.55;
-  max-block-size: 4.65em;
-  overflow: hidden;
-}
-.IndexPage:not(.DepotPage) .DiscussionListItem-info .item-excerpt:focus-within {
   max-block-size: none;
+  max-height: none;
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
 }
 .IndexPage:not(.DepotPage) .DiscussionListItem-info .item-excerpt h1,
+.IndexPage:not(.DepotPage) .DiscussionListItem-info .item-excerptM h1,
 .IndexPage:not(.DepotPage) .DiscussionListItem-info .item-excerpt h2,
+.IndexPage:not(.DepotPage) .DiscussionListItem-info .item-excerptM h2,
 .IndexPage:not(.DepotPage) .DiscussionListItem-info .item-excerpt h3,
+.IndexPage:not(.DepotPage) .DiscussionListItem-info .item-excerptM h3,
 .IndexPage:not(.DepotPage) .DiscussionListItem-info .item-excerpt h4,
-.IndexPage:not(.DepotPage) .DiscussionListItem-info .item-excerpt p {
+.IndexPage:not(.DepotPage) .DiscussionListItem-info .item-excerptM h4,
+.IndexPage:not(.DepotPage) .DiscussionListItem-info .item-excerpt p,
+.IndexPage:not(.DepotPage) .DiscussionListItem-info .item-excerptM p {
   margin: 0 0 3px;
   font-size: inherit;
 }
 .IndexPage:not(.DepotPage) .DiscussionListItem-info .item-tags {
   position: static;
-  display: inline;
+  display: inline-flex;
+  max-width: 100%;
+  padding-block: 2px;
+  vertical-align: middle;
   margin-inline-start: 0;
+}
+.IndexPage:not(.DepotPage) .DiscussionListItem-info .item-tags .TagsLabel {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  white-space: normal;
+}
+.IndexPage:not(.DepotPage) .DiscussionListItem-info .item-tags .TagLabel {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .IndexPage:not(.DepotPage) .DiscussionListItem-stats {
   position: static;
