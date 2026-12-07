@@ -17,6 +17,7 @@ import { installFeedExtras, isFollowing } from './feedExtras';
 import { Journey, Workspace } from './personal';
 import { installTopicExtras } from './topicExtras';
 import { installFooter } from './footer';
+import { installSubforums } from './subforums';
 
 const core = 'flarum/forum/components/';
 const title = () => app.translator.trans('core.forum.index.start_discussion_button');
@@ -278,6 +279,7 @@ app.initializers.add(
 
     override(core + 'WelcomeHero', 'view', welcomeView);
     extend(core + 'PageStructure', 'containerItems', moveSideWidgets);
+    installSubforums(() => config);
   },
   -100
 );

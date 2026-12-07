@@ -62,7 +62,34 @@ el-choco-kobalt:
     "footer_social": "Social-Links"
     "footer_links": "Weitere Links"
     "footer_top": "Nach oben"
+    forums_title: "Unterforen"
+    forums_feed: "Diskussionsfeed"
+    forums_view: "Ansicht der Startseite"
+    forums_discussions: "Themen: {count}"
+    forums_children: "Unterforen: {count}"
+    forums_children_label: "Unterkategorien"
+    forums_latest: "Zuletzt aktive Diskussionen"
+    forums_loading: "Wird geladen…"
+    forums_empty_topics: "Noch keine sichtbaren Diskussionen."
+    forums_recent_error: "Die letzten Diskussionen sind gerade nicht verfügbar."
+    forums_error: "Die Kategorien konnten nicht geladen werden. Erneut versuchen oder zum Diskussionsfeed wechseln."
+    forums_empty: "Keine Kategorien verfügbar."
+    forums_retry: "Erneut versuchen"
+    forums_refresh: "Unterforen aktualisieren"
+    forums_secondary: "Weitere Kategorien"
+    forums_deleted_user: "Gelöschtes Mitglied"
   admin:
+    subforums: "Unterforen"
+    subforums_help: "Vorhandene Hauptkategorien als Forenzeilen mit ihren Unterkategorien und zwei zuletzt aktiven Diskussionen anzeigen. Benötigt aktive Flarum-Tags. Über den Umschalter kann jeder zum Feed zurückkehren. Suche, Kategorie-Seiten und gefilterte Listen bleiben als Diskussionen sichtbar; Alle Diskussionen öffnet den Feed. Themenzahlen stammen aus den normalen Tag-Zählern."
+    subforums_example_parent: "Docker & Selfhosting"
+    subforums_example_description: "Container, Heimserver und praktische Anleitungen aus der Community."
+    subforums_example_child1: "Docker Compose"
+    subforums_example_child2: "Heimserver"
+    subforums_example_child3: "Anleitungen & Fragen"
+    subforums_example_secondary: "Off-Topic"
+    subforums_example_topic1: "Eine neue Anleitung für Docker Compose"
+    subforums_example_topic2: "Welchen Heimserver nutzt du?"
+    subforums_example_time: "vor wenigen Minuten"
     title: Kobalt Studio
     subtitle: Gestalte die Kopfzeile, die Bühne und den Feed. Die Vorschau reagiert auf deine Eingaben.
     preview: Live-Vorschau
@@ -107,6 +134,22 @@ el-choco-kobalt:
     "block_slot": "Spalte {slot}"
     "social_slot": "Social-Link {slot}"
     preview_text:
+      forums_title: "Unterforen"
+      forums_feed: "Diskussionsfeed"
+      forums_view: "Ansicht der Startseite"
+      forums_discussions: "Themen: {count}"
+      forums_children: "Unterforen: {count}"
+      forums_children_label: "Unterkategorien"
+      forums_latest: "Zuletzt aktive Diskussionen"
+      forums_loading: "Wird geladen…"
+      forums_empty_topics: "Noch keine sichtbaren Diskussionen."
+      forums_recent_error: "Die letzten Diskussionen sind gerade nicht verfügbar."
+      forums_error: "Die Kategorien konnten nicht geladen werden. Erneut versuchen oder zum Diskussionsfeed wechseln."
+      forums_empty: "Keine Kategorien verfügbar."
+      forums_retry: "Erneut versuchen"
+      forums_refresh: "Unterforen aktualisieren"
+      forums_secondary: "Weitere Kategorien"
+      forums_deleted_user: "Gelöschtes Mitglied"
       dock: "=> el-choco-kobalt.forum.dock"
       link1: "=> el-choco-kobalt.forum.link1"
       link2: "=> el-choco-kobalt.forum.link2"
@@ -140,6 +183,13 @@ el-choco-kobalt:
       footer_links: "=> el-choco-kobalt.forum.footer_links"
       footer_top: "=> el-choco-kobalt.forum.footer_top"
     fields:
+      subforums: "Unterforen-Ansicht aktivieren"
+      subforums_default: "Standardansicht der Startseite"
+      subforums_description: "Kategoriebeschreibungen anzeigen"
+      subforums_children: "Unterkategorien als Links anzeigen"
+      subforums_counts: "Themen- und Unterforenzahlen anzeigen"
+      subforums_recent: "Die zwei zuletzt aktiven Diskussionen anzeigen"
+      subforums_secondary: "Sekundäre Tags als weitere Kategorien anzeigen"
       dock: Orbit-Schnellzugriffe anzeigen
       link1_label: Link 1 – Text
       link1_url: Link 1 – Ziel
@@ -219,6 +269,8 @@ el-choco-kobalt:
       "footer_social_icon": "Symbol – Font Awesome"
       "footer_social_url": "Linkziel"
     choices:
+      feed: "Diskussionsfeed"
+      forums: "Unterforen"
       orbit: Umlaufbahnen
       manual: Eigene Inhalte
       discussion: Vorhandene Diskussion

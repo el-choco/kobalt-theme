@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.1.0-beta.3 — 2026-12-07
+
+### English
+
+- Add an optional subforum overview using existing primary/child tags and native category counts.
+- Show descriptions, child links and two recently active discussions with avatars, authors and dates.
+- Add a homepage view switch and configurable default; All Discussions continues to open the native feed.
+- Add a Subforums section to Kobalt Studio with a live preview and English/German controls.
+- Load recent topics lazily with three concurrent requests; keep actor-specific data separate.
+- Preserve normal search, filtering, tag pages and pagination; no new migrations.
+
+### Deutsch
+
+- Optionale Unterforen-Übersicht auf Basis vorhandener Haupt-/Unterkategorien und nativer Themenzahlen.
+- Beschreibungen, Unterkategorie-Links und zwei zuletzt aktive Themen mit Avatar, Benutzer und Datum.
+- Umschalter und konfigurierbare Standardansicht; Alle Diskussionen öffnet den normalen Feed.
+- Neuer Bereich Unterforen im Kobalt Studio mit Live-Vorschau sowie deutschen und englischen Einstellungen.
+- Letzte Themen bei Sichtbarkeit mit drei parallelen Anfragen nachladen; benutzerbezogene Daten getrennt halten.
+- Normale Suche, Filter, Kategorie-Seiten und weitere Ergebnisseiten erhalten; keine neuen Migrationen.
+
 ## 0.1.0-beta.2 — 2026-12-02
 
 - Remove Kobalt’s extra three-line excerpt cap so FoF Synopsis controls excerpt length.

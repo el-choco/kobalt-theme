@@ -4,7 +4,7 @@
 
 Use **Kobalt Studio** in the admin panel to configure navigation, the home page banner, featured content, project cards, and layout. Members can use personal shortcuts, a getting-started checklist, and a reading mode.
 
-**Package** `el-choco/kobalt` · **Version** `0.1.0-beta.2` · **License** MIT
+**Package** `el-choco/kobalt` · **Version** `0.1.0-beta.3` · **License** MIT
 
 > Kobalt is in beta. Check that the requested version is listed on Packagist before running the Composer command. For a local package, follow [Install from a ZIP archive](#install-from-a-zip-archive).
 
@@ -89,7 +89,7 @@ Run the commands from the forum root as the user that manages the Flarum install
 
 ```bash
 cd /var/www/flarum
-runuser -u www-data -- composer require el-choco/kobalt:"0.1.0-beta.2" --update-no-dev --minimal-changes --no-scripts --no-interaction
+runuser -u www-data -- composer require el-choco/kobalt:"0.1.0-beta.3" --update-no-dev --minimal-changes --no-scripts --no-interaction
 ```
 
 After installation, go to **Extensions** in the admin panel, disable the previous theme, and enable **Kobalt**. Then rebuild the cache.
@@ -113,7 +113,7 @@ cd /mnt/wdblue/flarum2
 docker compose exec -T --user flarum \
   --env COMPOSER_HOME=/data/extensions/composer-home \
   --workdir /opt/flarum flarum \
-  composer require el-choco/kobalt:"0.1.0-beta.2" \
+  composer require el-choco/kobalt:"0.1.0-beta.3" \
   --update-no-dev --minimal-changes --no-scripts --no-interaction && \
 docker compose exec -T --user flarum flarum extension sync
 ```
@@ -136,19 +136,19 @@ The `extension sync` and `s6-svc` commands are specific to the CrazyMax image. F
 
 ## Install from a ZIP archive
 
-The file `kobalt-0.1.0-beta.2.zip` includes the compiled JavaScript. You can install it on the forum server without Node.js.
+The file `kobalt-0.1.0-beta.3.zip` includes the compiled JavaScript. You can install it on the forum server without Node.js.
 
 ### CrazyMax from a ZIP archive
 
-Copy the ZIP file to `/tmp/kobalt-0.1.0-beta.2.zip` on the Docker host. This example uses the existing `/mnt/wdblue/flarum2/data:/data` mount.
+Copy the ZIP file to `/tmp/kobalt-0.1.0-beta.3.zip` on the Docker host. This example uses the existing `/mnt/wdblue/flarum2/data:/data` mount.
 
 ```bash
 install -d -m 755 /mnt/wdblue/flarum2/data/theme-sources
-unzip /tmp/kobalt-0.1.0-beta.2.zip -d /mnt/wdblue/flarum2/data/theme-sources
+unzip /tmp/kobalt-0.1.0-beta.3.zip -d /mnt/wdblue/flarum2/data/theme-sources
 cd /mnt/wdblue/flarum2
 
 docker compose exec -T --user flarum flarum \
-  test -r /data/theme-sources/kobalt-0.1.0-beta.2/composer.json
+  test -r /data/theme-sources/kobalt-0.1.0-beta.3/composer.json
 ```
 
 Once the container can read the file, configure the local Composer repository and install the package.
@@ -158,11 +158,11 @@ docker compose exec -T --user flarum \
   --env COMPOSER_HOME=/data/extensions/composer-home \
   --workdir /opt/flarum flarum \
   composer config --global repositories.kobalt \
-  '{"type":"path","url":"/data/theme-sources/kobalt-0.1.0-beta.2","options":{"symlink":false,"versions":{"el-choco/kobalt":"0.1.0-beta.2"}}}' && \
+  '{"type":"path","url":"/data/theme-sources/kobalt-0.1.0-beta.3","options":{"symlink":false,"versions":{"el-choco/kobalt":"0.1.0-beta.3"}}}' && \
 docker compose exec -T --user flarum \
   --env COMPOSER_HOME=/data/extensions/composer-home \
   --workdir /opt/flarum flarum \
-  composer require el-choco/kobalt:"0.1.0-beta.2" \
+  composer require el-choco/kobalt:"0.1.0-beta.3" \
   --update-no-dev --minimal-changes --no-scripts --no-interaction && \
 docker compose exec -T --user flarum flarum extension sync
 ```
@@ -175,12 +175,12 @@ Extract the ZIP outside the public web directory. This example uses `/var/www/fl
 
 ```bash
 install -d -m 755 /var/www/flarum-theme-sources
-unzip /tmp/kobalt-0.1.0-beta.2.zip -d /var/www/flarum-theme-sources
+unzip /tmp/kobalt-0.1.0-beta.3.zip -d /var/www/flarum-theme-sources
 cd /var/www/flarum
 
 runuser -u www-data -- composer config repositories.kobalt \
-  '{"type":"path","url":"/var/www/flarum-theme-sources/kobalt-0.1.0-beta.2","options":{"symlink":false,"versions":{"el-choco/kobalt":"0.1.0-beta.2"}}}' && \
-runuser -u www-data -- composer require el-choco/kobalt:"0.1.0-beta.2" \
+  '{"type":"path","url":"/var/www/flarum-theme-sources/kobalt-0.1.0-beta.3","options":{"symlink":false,"versions":{"el-choco/kobalt":"0.1.0-beta.3"}}}' && \
+runuser -u www-data -- composer require el-choco/kobalt:"0.1.0-beta.3" \
   --update-no-dev --minimal-changes --no-scripts --no-interaction
 ```
 
@@ -474,3 +474,16 @@ Also check hidden tags, ignored tags and read permissions. Kobalt respects these
 Kobalt Beta 2 removes its additional excerpt height cap and the compact-list clipping rules. Rich excerpts and tags can wrap without being cropped by the theme. FoF Synopsis still controls the character limit, first/last post selection and mobile visibility. Tag-specific settings can override the global length. Save settings and fully reload the forum after changing them. Ellipses at the configured character limit still come from Synopsis.
 
 Checked against the unmodified FoF Synopsis 2.0.1 excerpt renderer and styles: rich/plain excerpts of 100/200 characters, long excerpts, tags and mobile visibility.
+
+
+## Subforum view (Beta 3)
+
+Enable the feature under **Kobalt → Subforums** in the admin panel and choose the discussion feed or the forum overview as the default. Members can switch between them on the unfiltered discussion index; this choice lasts until a full page reload. The sidebar's All Discussions link explicitly opens the normal feed.
+
+The overview uses existing **Flarum Tags 2.x**: primary tags become forum rows, with child tags as subforum links. Descriptions, children, native discussion counts, recent topics and secondary tags can be configured separately. Manage the categories and their hierarchy in Flarum's normal Tags admin page. This view belongs to the native index/discussion page; it does not replace a separately configured Tags, Blog or Depot homepage.
+
+Each row can show up to two recently active discussions with avatar, author and date. The normal Tags/Discussions API visibility rules apply. Global stickies from unrelated categories are excluded from the preview; activity sorting is applied within the selection returned by the native API. Counts use native tag counters without summing child counts again.
+
+The hierarchy renders first. Recent topics load when rows become visible, using at most three concurrent requests. A refresh button reloads the overview. Searches, filtered/followed lists, tag pages and pagination keep their normal discussion list. Without enabled Tags, the normal feed remains available.
+
+This feature is off by default after upgrading. Existing Kobalt settings are retained and no new database migrations are required. Clear the forum cache and hard-refresh your browser after installing the update.

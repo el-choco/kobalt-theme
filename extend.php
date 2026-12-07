@@ -15,11 +15,13 @@ return [
     (new Extend\Frontend('forum'))
         ->js(__DIR__.'/js/dist/forum.js')
         ->css(__DIR__.'/less/studio.less')
+        ->css(__DIR__.'/less/subforums.less')
         ->css(__DIR__.'/less/forum.less')
         ->content(ForumSettings::class),
     (new Extend\Frontend('admin'))
         ->js(__DIR__.'/js/dist/admin.js')
         ->css(__DIR__.'/less/studio.less')
+        ->css(__DIR__.'/less/subforums.less')
         ->css(__DIR__.'/less/admin.less'),
     new Extend\Locales(__DIR__.'/locale'),
     $settings,

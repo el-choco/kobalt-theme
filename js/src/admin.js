@@ -4,6 +4,7 @@ import Admin from 'flarum/common/extenders/Admin';
 import { categoryFields, defaults, discussionId, enabled, glass, id, journeySteps, pattern, projectCards, projectFields, projectSlots, readConfig, resolveDestination, settingKey, stepSlots, themeStyle } from './config';
 import { footerData, footerLinks, footerSlots, footerView } from './footerView';
 import { dockView, featuredView, focusView, icons, projectsView } from './studioView';
+import { forumCardView } from './subforumsView';
 
 const tr = (key) => app.translator.trans(id + '.admin.' + key);
 const previewText = (key) => tr('preview_text.' + key);
@@ -22,6 +23,9 @@ const fields = {
   ],
   projects: [['projects', 'bool']],
   community: [['visit_updates', 'bool'], ['support_filters', 'bool'], ['following_feed', 'bool']],
+  subforums: [['subforums', 'bool'], ['subforums_default', 'select', ['feed', 'forums']],
+    ['subforums_description', 'bool'], ['subforums_children', 'bool'], ['subforums_counts', 'bool'],
+    ['subforums_recent', 'bool'], ['subforums_secondary', 'bool']],
   experience: [['workspace', 'bool'], ['onboarding', 'bool'], ['reader', 'bool'], ['toolbox', 'bool'],
     ['category_notices', 'bool'], ['content_modes', 'bool']],
   journey: [],
@@ -124,6 +128,7 @@ class KobaltStudio extends ExtensionPage {
   }
 
   preview(config) {
+    const showForums = enabled(config.subforums) && (this.group === 'subforums' || config.subforums_default === 'forums');
     const links = icons.flatMap((icon, i) => {
       const key = 'link' + (i + 1);
       return config[key + '_url']?.trim() ? [{ icon, label: config[key + '_label'] || previewText(key) }] : [];
@@ -179,8 +184,9 @@ class KobaltStudio extends ExtensionPage {
         this.group === 'community' && enabled(config.following_feed) && m('span', previewText('following')),
         this.group === 'community' && enabled(config.support_filters) && m('.KobaltSupport',
           ['all', 'open', 'solved'].map((key) => m('span.Button', previewText('support_' + key)))),
-        enabled(config.composer) ? m('.KobaltStudio-previewComposer', tr('composer_example')) : null,
-        m('.KobaltStudio-previewCard', {
+        showForums ? this.forumPreview(config) : null,
+        !showForums && enabled(config.composer) ? m('.KobaltStudio-previewComposer', tr('composer_example')) : null,
+        !showForums && m('.KobaltStudio-previewCard', {
           style: enabled(config.tag_accents) ? { 'box-shadow': 'inset 4px 0 #4d698e' } : undefined,
         }, [
           m('small', tr('example_label')),
@@ -193,6 +199,23 @@ class KobaltStudio extends ExtensionPage {
       enabled(config.footer) && footerView(config, footerData(config, app), previewText,
         (item, children) => m('span.KobaltFooter-previewLink', children),
         { forumTitle: app.data.settings.forum_title || 'Kobalt', preview: true }),
+    ]);
+  }
+
+  forumPreview(config) {
+    const translate = (key, values) => app.translator.trans(id + '.admin.preview_text.' + key, values);
+    const row = { id: 'preview-parent', name: tr('subforums_example_parent'), slug: '', icon: 'far fa-folder-open',
+      color: config.accent, description: tr('subforums_example_description'), count: 72,
+      children: [tr('subforums_example_child1'), tr('subforums_example_child2'), tr('subforums_example_child3')].map((name, i) => ({ id: 'child-' + i, name, children: [] })) };
+    const latest = m('div.KobaltForums-topics', [1, 2].map(n => m('article.KobaltForums-topic', [
+      m('span.KobaltForums-avatar.KobaltForums-avatarFallback', { 'aria-hidden': 'true' }, n === 1 ? 'A' : 'M'),
+      m('.KobaltForums-topicCopy', [m('span.KobaltForums-topicTitle', tr('subforums_example_topic' + n)),
+        m('.KobaltForums-topicMeta', [m('span', n === 1 ? 'Alex' : 'Morgan'), m('span', tr('subforums_example_time'))])]),
+    ])));
+    const link = (tag, children, child) => m('span', { className: child ? 'KobaltForums-childLink' : '' }, children);
+    return m('.KobaltForums.KobaltForums-preview', [forumCardView(row, config, translate, link, latest),
+      enabled(config.subforums_secondary) && m('section.KobaltForums-secondary', [m('h2', translate('forums_secondary')),
+        forumCardView({ ...row, id: 'preview-secondary', name: tr('subforums_example_secondary'), description: '', count: 13, children: [] }, config, translate, link, latest)]),
     ]);
   }
 

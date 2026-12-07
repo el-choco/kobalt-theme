@@ -62,7 +62,34 @@ el-choco-kobalt:
     "footer_social": "Social links"
     "footer_links": "More links"
     "footer_top": "Back to top"
+    forums_title: "Subforums"
+    forums_feed: "Discussion feed"
+    forums_view: "Homepage view"
+    forums_discussions: "Discussions: {count}"
+    forums_children: "Subforums: {count}"
+    forums_children_label: "Subcategories"
+    forums_latest: "Latest active discussions"
+    forums_loading: "Loading…"
+    forums_empty_topics: "No visible discussions yet."
+    forums_recent_error: "Latest discussions are currently unavailable."
+    forums_error: "The categories could not be loaded. You can retry or switch to the discussion feed."
+    forums_empty: "No categories available."
+    forums_retry: "Try again"
+    forums_refresh: "Refresh subforums"
+    forums_secondary: "More categories"
+    forums_deleted_user: "Deleted member"
   admin:
+    subforums: "Subforums"
+    subforums_help: "Show existing primary tags as forum rows with their subcategories and two latest active discussions. Requires enabled Flarum Tags. The homepage switch lets members return to the feed. Search results, tag pages and filtered lists keep their discussion view; All Discussions opens the feed. Counts are the native tag discussion counts."
+    subforums_example_parent: "Docker & Selfhosting"
+    subforums_example_description: "Containers, home servers and practical guides from the community."
+    subforums_example_child1: "Docker Compose"
+    subforums_example_child2: "Home servers"
+    subforums_example_child3: "Guides & questions"
+    subforums_example_secondary: "Off-topic"
+    subforums_example_topic1: "A new guide for Docker Compose"
+    subforums_example_topic2: "Which home server do you use?"
+    subforums_example_time: "a few minutes ago"
     title: Kobalt Studio
     subtitle: Shape the header, stage and feed. The preview responds to your edits.
     preview: Live preview
@@ -107,6 +134,22 @@ el-choco-kobalt:
     "block_slot": "Column {slot}"
     "social_slot": "Social link {slot}"
     preview_text:
+      forums_title: "Subforums"
+      forums_feed: "Discussion feed"
+      forums_view: "Homepage view"
+      forums_discussions: "Discussions: {count}"
+      forums_children: "Subforums: {count}"
+      forums_children_label: "Subcategories"
+      forums_latest: "Latest active discussions"
+      forums_loading: "Loading…"
+      forums_empty_topics: "No visible discussions yet."
+      forums_recent_error: "Latest discussions are currently unavailable."
+      forums_error: "The categories could not be loaded. You can retry or switch to the discussion feed."
+      forums_empty: "No categories available."
+      forums_retry: "Try again"
+      forums_refresh: "Refresh subforums"
+      forums_secondary: "More categories"
+      forums_deleted_user: "Deleted member"
       dock: "=> el-choco-kobalt.forum.dock"
       link1: "=> el-choco-kobalt.forum.link1"
       link2: "=> el-choco-kobalt.forum.link2"
@@ -140,6 +183,13 @@ el-choco-kobalt:
       footer_links: "=> el-choco-kobalt.forum.footer_links"
       footer_top: "=> el-choco-kobalt.forum.footer_top"
     fields:
+      subforums: "Enable the subforum view"
+      subforums_default: "Default homepage view"
+      subforums_description: "Show category descriptions"
+      subforums_children: "Show subcategory links"
+      subforums_counts: "Show discussion and subforum counts"
+      subforums_recent: "Show the two latest active discussions"
+      subforums_secondary: "Show secondary tags as additional categories"
       dock: Show Orbit quick links
       link1_label: Link 1 label
       link1_url: Link 1 destination
@@ -219,6 +269,8 @@ el-choco-kobalt:
       "footer_social_icon": "Icon – Font Awesome"
       "footer_social_url": "Link destination"
     choices:
+      feed: "Discussion feed"
+      forums: "Subforums"
       orbit: Orbital lines
       manual: Custom content
       discussion: Existing discussion

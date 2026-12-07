@@ -3,23 +3,39 @@
   "description": "A rounded social feed theme for Flarum 2 with a top widget shelf.",
   "type": "flarum-extension",
   "license": "MIT",
-  "authors": [{ "name": "el-choco" }],
-  "keywords": ["flarum", "theme", "feed"],
+  "authors": [
+    {
+      "name": "el-choco"
+    }
+  ],
+  "keywords": [
+    "flarum",
+    "theme",
+    "feed",
+    "subforums"
+  ],
   "require": {
     "php": "^8.3",
     "flarum/core": "^2.0.2"
   },
   "autoload": {
-    "psr-4": { "ElChoco\\Kobalt\\": "src/" }
+    "psr-4": {
+      "ElChoco\\Kobalt\\": "src/"
+    }
   },
   "suggest": {
-    "fof/forum-widgets-core": "Display configured widgets above the discussion feed."
+    "fof/forum-widgets-core": "Display configured widgets above the discussion feed.",
+    "flarum/tags": "Enable the configurable subforum overview using primary and child tags."
   },
   "extra": {
     "flarum-extension": {
       "title": "Kobalt",
       "category": "theme",
-      "icon": { "name": "fas fa-layer-group", "backgroundColor": "#4d698e", "color": "#ffffff" }
+      "icon": {
+        "name": "fas fa-layer-group",
+        "backgroundColor": "#4d698e",
+        "color": "#ffffff"
+      }
     }
   }
 }

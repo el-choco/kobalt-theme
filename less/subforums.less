@@ -1,0 +1,66 @@
+.KobaltIndexViews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  .Button { min-height: 40px; }
+}
+
+.KobaltForums {
+  min-width: 0;
+  color: var(--kobalt-ink, var(--text-color));
+  a { text-decoration: none; &:hover { text-decoration: underline; } &:focus-visible { outline: 2px solid var(--kobalt-accent, #4d698e); outline-offset: 3px; border-radius: 3px; } }
+  .KobaltForums-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 0 0 14px; h2 { margin: 0; font-size: 18px; } }
+  .KobaltForums-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(220px, .9fr);
+    gap: 24px;
+    min-width: 0;
+    padding: var(--kobalt-card-pad, 22px);
+    margin-bottom: var(--kobalt-card-gap, 16px);
+    background: var(--kobalt-card, var(--body-bg));
+    border: 1px solid var(--kobalt-line, var(--control-bg));
+    border-inline-start: 4px solid var(--kobalt-forum-color, var(--kobalt-accent, #4d698e));
+    border-radius: var(--kobalt-radius, 19px);
+    box-shadow: var(--kobalt-shadow);
+    &:not(:has(.KobaltForums-latest)) { grid-template-columns: minmax(0, 1fr); }
+  }
+  .KobaltForums-main { display: flex; align-items: flex-start; gap: 16px; min-width: 0; }
+  .KobaltForums-copy, .KobaltForums-topicCopy { min-width: 0; flex: 1; }
+  .KobaltForums-icon {
+    display: grid; place-items: center; width: 48px; height: 48px; flex: 0 0 48px;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--kobalt-forum-color, #4d698e) 12%, var(--kobalt-card, var(--body-bg)));
+    color: var(--kobalt-ink, var(--text-color)); font-size: 24px;
+  }
+  .KobaltForums-title { font-size: 20px; line-height: 1.35; margin: 0 0 7px; overflow-wrap: anywhere; a { color: inherit; } }
+  .KobaltForums-description { margin: 0 0 10px; line-height: 1.6; color: var(--kobalt-muted, var(--muted-color)); overflow-wrap: anywhere; white-space: pre-wrap; }
+  .KobaltForums-counts { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--kobalt-muted, var(--muted-color)); font-size: 12px; margin-bottom: 12px; }
+  .KobaltForums-children { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 18px; }
+  .KobaltForums-childLink { display: flex; align-items: baseline; gap: 8px; min-width: 0; padding-block: 3px; color: var(--kobalt-ink, var(--text-color)); font-size: 13px; overflow-wrap: anywhere; i { color: var(--kobalt-muted, var(--muted-color)); flex: 0 0 auto; } }
+  .KobaltForums-latest { align-self: stretch; min-width: 0; padding: 14px; border: 1px solid var(--kobalt-line, var(--control-bg)); border-radius: 12px; background: var(--kobalt-tint, var(--control-bg)); }
+  .KobaltForums-topics { display: grid; gap: 14px; }
+  .KobaltForums-topic { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .KobaltForums-avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex: 0 0 34px; }
+  .KobaltForums-avatarFallback { display: grid; place-items: center; background: var(--kobalt-brand, #4d698e); color: var(--kobalt-on-brand, #fff); font-weight: 700; }
+  .KobaltForums-topicTitle { display: block; padding-block: 2px; color: var(--kobalt-ink, var(--text-color)); font-weight: 700; font-size: 13px; line-height: 1.45; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .KobaltForums-topicMeta { display: flex; flex-wrap: wrap; column-gap: 9px; color: var(--kobalt-muted, var(--muted-color)); font-size: 11px; line-height: 1.55; overflow-wrap: anywhere; a { color: var(--kobalt-accent, var(--link-color)); } }
+  .KobaltForums-status { margin: 0; padding: 12px 0; color: var(--kobalt-muted, var(--muted-color)); line-height: 1.6; }
+  .KobaltForums-secondary > h2 { margin: 24px 0 14px; font-size: 18px; }
+  @media (max-width: 991px) {
+    .KobaltForums-row { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  }
+  @media (max-width: 479px) {
+    .KobaltForums-main { gap: 11px; }
+    .KobaltForums-icon { width: 38px; height: 38px; flex-basis: 38px; font-size: 20px; }
+    .KobaltForums-title { font-size: 17px; }
+    .KobaltForums-children { grid-template-columns: minmax(0, 1fr); }
+  }
+}
+
+.KobaltForums-preview {
+  .KobaltForums-row { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .KobaltForums-title { font-size: 16px; }
+  .KobaltForums-icon { width: 38px; height: 38px; flex-basis: 38px; font-size: 19px; }
+  .KobaltForums-children { grid-template-columns: minmax(0, 1fr); }
+}

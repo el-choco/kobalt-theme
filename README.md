@@ -6,7 +6,7 @@
 
 Im **Kobalt Studio** gestaltest du Navigation, Banner, Empfehlungen, Projektkarten und Layout direkt im Adminbereich. Persönliche Schnellzugriffe, ein Einstiegspfad und ein Lesemodus ergänzen das Forum für seine Besucher.
 
-**Paket:** `el-choco/kobalt` · **Stand:** `0.1.0-beta.2` · **Lizenz:** MIT
+**Paket:** `el-choco/kobalt` · **Stand:** `0.1.0-beta.3` · **Lizenz:** MIT
 
 > Kobalt befindet sich in der Beta-Phase. Prüfe vor der Installation mit Composer, ob die gewünschte Version auf Packagist gelistet ist. Für eine lokale Paketquelle verwende die [Installation aus dem ZIP](#installation-aus-dem-zip).
 
@@ -91,7 +91,7 @@ Die Befehle im Hauptverzeichnis deines Forums als dessen Installationsbenutzer a
 
 ```bash
 cd /var/www/flarum
-runuser -u www-data -- composer require el-choco/kobalt:"0.1.0-beta.2" --update-no-dev --minimal-changes --no-scripts --no-interaction
+runuser -u www-data -- composer require el-choco/kobalt:"0.1.0-beta.3" --update-no-dev --minimal-changes --no-scripts --no-interaction
 ```
 
 Nach erfolgreicher Installation:
@@ -119,7 +119,7 @@ cd /mnt/wdblue/flarum2
 docker compose exec -T --user flarum \
   --env COMPOSER_HOME=/data/extensions/composer-home \
   --workdir /opt/flarum flarum \
-  composer require el-choco/kobalt:"0.1.0-beta.2" \
+  composer require el-choco/kobalt:"0.1.0-beta.3" \
   --update-no-dev --minimal-changes --no-scripts --no-interaction && \
 docker compose exec -T --user flarum flarum extension sync
 ```
@@ -142,19 +142,19 @@ Die CrazyMax-Befehle `extension sync` und `s6-svc` gelten für dieses Image. Bei
 
 ## Installation aus dem ZIP
 
-Die Datei `kobalt-0.1.0-beta.2.zip` enthält den fertigen Browser-Build. Node.js wird auf dem Forumserver nicht benötigt.
+Die Datei `kobalt-0.1.0-beta.3.zip` enthält den fertigen Browser-Build. Node.js wird auf dem Forumserver nicht benötigt.
 
 ### CrazyMax / Docker Compose
 
-Die ZIP zunächst nach `/tmp/kobalt-0.1.0-beta.2.zip` auf den Docker-Host übertragen. Das Beispiel setzt den bestehenden Mount `/mnt/wdblue/flarum2/data:/data` voraus.
+Die ZIP zunächst nach `/tmp/kobalt-0.1.0-beta.3.zip` auf den Docker-Host übertragen. Das Beispiel setzt den bestehenden Mount `/mnt/wdblue/flarum2/data:/data` voraus.
 
 ```bash
 install -d -m 755 /mnt/wdblue/flarum2/data/theme-sources
-unzip /tmp/kobalt-0.1.0-beta.2.zip -d /mnt/wdblue/flarum2/data/theme-sources
+unzip /tmp/kobalt-0.1.0-beta.3.zip -d /mnt/wdblue/flarum2/data/theme-sources
 cd /mnt/wdblue/flarum2
 
 docker compose exec -T --user flarum flarum \
-  test -r /data/theme-sources/kobalt-0.1.0-beta.2/composer.json
+  test -r /data/theme-sources/kobalt-0.1.0-beta.3/composer.json
 ```
 
 Nur wenn die Datei im Container lesbar ist, die lokale Composer-Quelle eintragen und installieren:
@@ -164,11 +164,11 @@ docker compose exec -T --user flarum \
   --env COMPOSER_HOME=/data/extensions/composer-home \
   --workdir /opt/flarum flarum \
   composer config --global repositories.kobalt \
-  '{"type":"path","url":"/data/theme-sources/kobalt-0.1.0-beta.2","options":{"symlink":false,"versions":{"el-choco/kobalt":"0.1.0-beta.2"}}}' && \
+  '{"type":"path","url":"/data/theme-sources/kobalt-0.1.0-beta.3","options":{"symlink":false,"versions":{"el-choco/kobalt":"0.1.0-beta.3"}}}' && \
 docker compose exec -T --user flarum \
   --env COMPOSER_HOME=/data/extensions/composer-home \
   --workdir /opt/flarum flarum \
-  composer require el-choco/kobalt:"0.1.0-beta.2" \
+  composer require el-choco/kobalt:"0.1.0-beta.3" \
   --update-no-dev --minimal-changes --no-scripts --no-interaction && \
 docker compose exec -T --user flarum flarum extension sync
 ```
@@ -181,12 +181,12 @@ Die ZIP außerhalb des öffentlichen Web-Verzeichnisses entpacken. Beispiel für
 
 ```bash
 install -d -m 755 /var/www/flarum-theme-sources
-unzip /tmp/kobalt-0.1.0-beta.2.zip -d /var/www/flarum-theme-sources
+unzip /tmp/kobalt-0.1.0-beta.3.zip -d /var/www/flarum-theme-sources
 cd /var/www/flarum
 
 runuser -u www-data -- composer config repositories.kobalt \
-  '{"type":"path","url":"/var/www/flarum-theme-sources/kobalt-0.1.0-beta.2","options":{"symlink":false,"versions":{"el-choco/kobalt":"0.1.0-beta.2"}}}' && \
-runuser -u www-data -- composer require el-choco/kobalt:"0.1.0-beta.2" \
+  '{"type":"path","url":"/var/www/flarum-theme-sources/kobalt-0.1.0-beta.3","options":{"symlink":false,"versions":{"el-choco/kobalt":"0.1.0-beta.3"}}}' && \
+runuser -u www-data -- composer require el-choco/kobalt:"0.1.0-beta.3" \
   --update-no-dev --minimal-changes --no-scripts --no-interaction
 ```
 
@@ -486,3 +486,16 @@ Prüfe außerdem die Sichtbarkeit der Kategorie, ignorierte Kategorien und die L
 Kobalt Beta 2 entfernt die zusätzliche Höhenbegrenzung der Auszüge und die verdeckenden Regeln aus der kompakten Flarum-Liste. Formatierte Auszüge und Tags können vollständig umbrechen. Die Zeichenanzahl und die Wahl zwischen erstem/letztem Beitrag verwaltet weiterhin FoF Synopsis. Kategorie-Einstellungen können die globale Zeichenanzahl überschreiben; auch die Anzeige auf Mobilgeräten richtet sich nach Synopsis. Nach Änderungen speichern und die Forumsseite vollständig neu laden. Ein Auslassungszeichen am eingestellten Zeichenlimit stammt weiterhin von Synopsis.
 
 Geprüft mit dem unveränderten Auszug-Renderer und den Styles von FoF Synopsis 2.0.1: Rich Content und Klartext mit 100/200 Zeichen, lange Auszüge, Tags sowie die Mobil-Einstellung.
+
+
+## Unterforen-Ansicht (ab Beta 3)
+
+Im Adminbereich **Kobalt → Unterforen** die Ansicht aktivieren. Als Standard kann der Diskussionsfeed oder die Unterforen-Übersicht gewählt werden. Auf der ungefilterten Diskussionsübersicht gibt es einen Umschalter für beide Ansichten; die Auswahl gilt bis zum Neuladen der Seite. „Alle Diskussionen“ in der Seitenleiste öffnet ausdrücklich den normalen Feed.
+
+Die Übersicht verwendet deine vorhandenen **Flarum-Tags 2.x**: Hauptkategorien erscheinen als Forenzeilen, ihre Unterkategorien als Links. Beschreibung, Unterkategorien, native Themenzahlen, letzte Themen und sekundäre Tags lassen sich im Studio getrennt ein- und ausschalten. Neue Kategorien werden weiterhin im normalen Tags-Adminbereich angelegt und zugeordnet. Die Ansicht benötigt die normale Index-/Diskussionsseite; eine separat als Startseite konfigurierte Tags-, Blog- oder Depot-Seite wird dadurch nicht ersetzt.
+
+Rechts stehen bis zu zwei zuletzt aktive Diskussionen mit Avatar, Benutzer und Datum. Die normalen Sichtbarkeitsregeln der Tags-/Diskussions-API gelten auch hier. Globale angeheftete Themen fremder Kategorien werden aus dem Vorschaufenster herausgefiltert. Nach Aktivität sortiert wird innerhalb der von der normalen API gelieferten Auswahl. Die Themenzahlen sind Flarums vorhandene Tag-Zähler; Unterkategorien werden nicht nochmals aufsummiert.
+
+Die Kategorieübersicht erscheint zuerst. Letzte Themen werden beim Sichtbarwerden einer Zeile mit höchstens drei gleichzeitigen Anfragen nachgeladen. Über den Aktualisieren-Knopf lässt sich die Übersicht neu laden. Suche, gefilterte Listen, „Meine Themen“, Kategorie-Seiten und weitere Ergebnisseiten zeigen weiterhin die normale Diskussionsliste. Ohne aktive Tags bleibt der normale Feed verfügbar.
+
+Die Funktion ist nach dem Update zunächst ausgeschaltet. Bestehende Kobalt-Einstellungen bleiben erhalten; es gibt keine neuen Datenbankmigrationen. Nach dem Update den Cache leeren und im Browser Strg+F5 drücken.

@@ -174,5 +174,12 @@
   "footer_block4_link5_label": "",
   "footer_block4_link5_url": "",
   "footer_block4_link6_label": "",
-  "footer_block4_link6_url": ""
+  "footer_block4_link6_url": "",
+  "subforums": "0",
+  "subforums_default": "forums",
+  "subforums_description": "1",
+  "subforums_children": "1",
+  "subforums_counts": "1",
+  "subforums_recent": "1",
+  "subforums_secondary": "1"
 }

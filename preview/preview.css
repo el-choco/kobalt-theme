@@ -86,3 +86,8 @@ a { color: var(--kobalt-accent); }
   .DemoMetric b { font-size: 16px; }
   .DemoDepot { grid-template-columns: 1fr; }
 }
+
+
+/* Standalone preview controls; the installed forum uses Flarum's Button styles. */
+.KobaltIndexViews .Button { padding:10px 15px; border:1px solid var(--kobalt-line); border-radius:10px; background:var(--kobalt-tint); color:var(--kobalt-ink); font:inherit; font-weight:650; cursor:pointer; }
+.KobaltIndexViews .Button--primary { background:var(--kobalt-brand); color:var(--kobalt-on-brand,#fff); border-color:var(--kobalt-brand); }
