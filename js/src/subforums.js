@@ -75,7 +75,10 @@ export class SubforumsBoard extends Component {
     this.active = 0;
     try {
       const payload = await request('/tags', { include: 'parent' });
-      if (!this.removed && this.generation === generation) this.groups = forumTree(payload);
+      if (!this.removed && this.generation === generation) this.groups = forumTree(payload, {
+        hideBlogTags: enabled(app.forum.attribute('blogHideTags')),
+        blogTags: app.forum.attribute('blogTags'),
+      });
     } catch { if (!this.removed && this.generation === generation) this.error = true; }
     finally { if (!this.removed && this.generation === generation) { this.loading = false; m.redraw(); } }
   }

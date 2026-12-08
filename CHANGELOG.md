@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.1.0-beta.4 — 2026-12-08
+
+### English
+
+- Respect FoF Blog's hide-tags setting in the subforum overview, including nested and secondary blog/wiki categories.
+- Preserve normal category visibility when hiding is disabled or FoF Blog is not installed.
+- Keep the API payload, stored tags and blog/wiki pages unchanged.
+- Add regression tests for mixed parent/child categories, secondary tags, native isBlog attributes and compiled board behavior.
+
+### Deutsch
+
+- FoF Blogs Einstellung zum Ausblenden von Blog-/Wiki-Kategorien auch in der Unterforenübersicht beachten, einschließlich Unterkategorien und sekundärer Tags.
+- Normale Sichtbarkeit beibehalten, wenn die Ausblendung deaktiviert oder FoF Blog nicht installiert ist.
+- API-Daten, gespeicherte Kategorien und Wiki-Seiten bleiben unverändert.
+- Regressionstests für gemischte Eltern-/Kindkategorien, sekundäre Tags, isBlog-Attribute und die gebaute Oberfläche ergänzt.
+
 ## 0.1.0-beta.3 — 2026-12-07
 
 ### English

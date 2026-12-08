@@ -1,8 +1,10 @@
-export function forumTree(payload) {
+export function forumTree(payload, { hideBlogTags = false, blogTags = [] } = {}) {
   const tags = new Map();
+  const excluded = new Set(hideBlogTags && Array.isArray(blogTags) ? blogTags.map(String) : []);
   for (const record of Array.isArray(payload?.data) ? payload.data : []) {
     if (record?.type !== 'tags' || !/^[1-9]\d*$/.test(String(record.id)) || typeof record.attributes?.name !== 'string' || typeof record.attributes?.slug !== 'string' || !record.attributes.slug) continue;
     const a = record.attributes;
+    if (hideBlogTags && a.isBlog === true) excluded.add(String(record.id));
     const parent = record.relationships?.parent?.data;
     const count = Number(a.discussionCount);
     tags.set(String(record.id), {
@@ -15,6 +17,19 @@ export function forumTree(payload) {
       icon: /^(?:fa|fas|far|fab|fa-solid|fa-regular|fa-brands)(?: fa-[a-z0-9-]+){1,4}$/.test(a.icon) ? a.icon : 'far fa-folder-open',
       children: [],
     });
+  }
+  if (hideBlogTags) {
+    const hidden = new Set();
+    for (const tag of tags.values()) {
+      const seen = new Set();
+      let current = tag;
+      while (current && !seen.has(current.id)) {
+        if (excluded.has(current.id)) { hidden.add(tag.id); break; }
+        seen.add(current.id);
+        current = tags.get(current.parent);
+      }
+    }
+    for (const id of hidden) tags.delete(id);
   }
   const sorted = [...tags.values()].sort((a, b) => a.position - b.position || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
   const roots = [];
